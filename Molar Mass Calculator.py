@@ -14,17 +14,19 @@ elements = {
     "Ca": 40.1,
 }
 m = 0
-m_bracket = 0
+bracket_list = [0]
 
 try:
     Compound = input("Compound: ")
     for i in range(len(Compound)):
-        current_num = ""
         if Compound[i] == "(":
-            x = Compound.index("(")
-            y = Compound.index(")")
+            x = i
+            y = Compound.index(")", i)
+            m_bracket = 0
             for k in range(x+1, y):
                 if Compound[k].isupper():
+                    bracket_list.append(k)
+                    current_num = ""
                     if k + 1 < y and Compound[k + 1].islower():
                         symbol = Compound[k] + Compound[k + 1]
                         next_idx = k + 2
@@ -36,30 +38,41 @@ try:
                         if next_idx + 1 < y and Compound[next_idx + 1].isdigit():
                             current_num += Compound[next_idx + 1]
                             count = int(current_num)
+                            m_bracket += count * elements[symbol]
+                            if next_idx + 2 == y:
+                                if next_idx + 3 < len(Compound) and Compound[next_idx + 3].isdigit():
+                                    factor = int(Compound[next_idx + 3])
+                                    m += factor * m_bracket
+                                else:
+                                    factor = 1
+                                    m += factor * m_bracket
                         else:
                             count = int(current_num)
+                            m_bracket += count * elements[symbol]
+                            if next_idx + 1 == y:
+                                if next_idx + 2 < len(Compound) and Compound[next_idx + 2].isdigit():
+                                    factor = int(Compound[next_idx + 2])
+                                    m += factor * m_bracket
+                                else:
+                                    factor = 1
+                                    m += factor * m_bracket
+                    elif next_idx < y:
+                        count = 1
+                        m_bracket += elements[symbol] * count
+                    elif Compound[next_idx + 1].isdigit():
+                        count = 1
+                        factor = int(Compound[next_idx + 1])
+                        m_bracket += elements[symbol] * count
+                        m += factor * m_bracket
                     else:
                         count = 1
-                    m_bracket += elements[symbol] * count
-                    if Compound[next_idx] == ")":
-                        if next_idx + 1 < len(Compound) and Compound[next_idx + 1].isdigit():
-                            factor = float(Compound[next_idx + 1])
-                            m += factor * m_bracket
-                        else:
-                            factor = 1
-                            m += factor * m_bracket
-                    elif Compound[next_idx + 1] == ")":
-                        if next_idx + 2 < len(Compound) and Compound[next_idx + 2].isdigit():
-                            factor = float(Compound[next_idx + 2])
-                            m += factor * m_bracket
-                        else:
-                            factor = 1
-                            m += factor * m_bracket
+                        factor = 1
+                        m_bracket += elements[symbol] * count
+                        m += factor * elements[symbol]
         elif Compound[i].isupper():
+            current_num = ""
             if "(" in Compound:
-                x = Compound.index("(")
-                y = Compound.index(")")
-                if i > x and i < y:
+                if i in bracket_list:
                     m += 0
                 else:
                     if i+1 < len(Compound) and Compound[i+1].islower():
@@ -70,7 +83,7 @@ try:
                         next_idx = i+1
                     if next_idx < len(Compound) and Compound[next_idx].isdigit():
                         current_num += Compound[next_idx]
-                        if next_idx + 1 < y and Compound[next_idx + 1].isdigit():
+                        if next_idx + 1 < len(Compound) and Compound[next_idx + 1].isdigit():
                             current_num += Compound[next_idx + 1]
                             count = int(current_num)
                         else:
@@ -87,7 +100,7 @@ try:
                     next_idx = i+1
                 if next_idx < len(Compound) and Compound[next_idx].isdigit():
                     current_num += Compound[next_idx]
-                    if next_idx + 1 < y and Compound[next_idx + 1].isdigit():
+                    if next_idx + 1 < len(Compound) and Compound[next_idx + 1].isdigit():
                         current_num += Compound[next_idx + 1]
                         count = int(current_num)
                     else:
