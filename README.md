@@ -11,3 +11,9 @@ it imports random and sets each collision to move the particle by a unit length 
 
 "Decay Conversion" simulates the conversion between three different nuclei through radioactive decay between parent and daughter nucleus.
 By setting the initial amount of all three nuclei and the half-life of nucleus A and B, it plots a graph of number of nuclei over time, by matplotlib, to show how unstable nucleus A converts to B and how unstable nucleus B converts to stable nucleus C.
+
+"Molar Mass Calculator" calculates the molar mass of any grouped and ungrouped, compounds with up to double digit subscripts.
+
+"Monte Carlo Decay" plots two graphs on the same diagram, using matplotlib, that compares the decay using Monte Carlo decay simulation and the exponential decay curve N(t) = N_0*exp(-λt). by importing random, a number can be generated which is then compared to the decay probability to determine if a nucleus has decayed.
+
+"Newton-Raphson Method"
