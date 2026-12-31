@@ -1,9 +1,12 @@
-import csv
-elements = {}
-with open("elements.csv", mode="r", encoding="utf-8") as file
-    reader = csv.DictReader(file)
+import csv #Activates CSV module to understand commas and line breaks
+elements = {} #Dictionary for elements waiting to be filled by csv data
+with open("elements.csv", mode="r", encoding="utf-8") as file:
+#"elements.csv" refers to the specific csv
+#mode="r" means reader mode, which does not let python interfere with data in csv
+#encoding... tells python to read test symbols correctly, without fumbling special characters
+    reader = csv.DictReader(file) #reads the first line of csv and treats column titles as dictionary keys
     for row in reader:
-        elements[row["Symbol"]] = float(row["Value"])
+        elements[row["Symbol"]] = float(row["Mass"])
 
 m = 0
 bracket_list = []
