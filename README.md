@@ -14,6 +14,14 @@ By setting the initial amount of all three nuclei and the half-life of nucleus A
 
 "Molar Mass Calculator" calculates the molar mass of any grouped and ungrouped, compounds with up to double digit subscripts.
 
-"Monte Carlo Decay" plots two graphs on the same diagram, using matplotlib, that compares the decay using Monte Carlo decay simulation and the exponential decay curve N(t) = N_0*exp(-λt). by importing random, a number can be generated which is then compared to the decay probability to determine if a nucleus has decayed.
+"Monte Carlo Decay" plots two graphs on the same diagram, using matplotlib, that compares the decay using Monte Carlo decay simulation and the exponential decay curve N(t) = N_0*exp(-λt). 
+By importing random, a number can be generated which is then compared to the decay probability to determine if a nucleus has decayed.
 
-"Newton-Raphson Method"
+"Newton-Raphson Method" finds roots for simple functions.
+By entering the function, it's derivative and an initial root guess, the program enters the Newton-Raphson Method while loop to calculate the value of the root up to an accuracy of 8 decimal points. It also shows the amount of jumps and the value of each jump in a list.
+
+"Simple Harmonic Motion" simulates SHM for 2 situations, a single spring system and a pendulum.
+By entering necessary initial conditions, the program plots the displacement over time, velocity over time and acceleration over time graphs using matplotlib. It also calculates the angular frequency, period, frequency, maximum velocity and maximum acceleration.
+it can also further calculate the velocity of the mass at any displacement from the equilibrium point.
+
+"Trapezium Sum Integration" calculates the definite integral of a function by dividing the function into small widths and sum up the areas of the trapeziums under the curve. 
