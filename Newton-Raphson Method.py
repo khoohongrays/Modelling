@@ -1,8 +1,8 @@
 import math
 def f(x):
-    return math.cos(x) - x
+    return x**5 - x**3 + 2*x**2 - x
 def df(x):
-    return -math.sin(x) - 1
+    return 4*x**4 - 3*x**2 + 4*x -1
 x_0 = float(input("Initial guess x: "))
 x_list = [x_0]
 x_new = x_0 - (f(x_0) / df(x_0))
