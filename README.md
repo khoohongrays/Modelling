@@ -16,4 +16,4 @@ By setting the initial amount of all three nuclei and the half-life of nucleus A
 
 "Monte Carlo Decay" plots two graphs on the same diagram, using matplotlib, that compares the decay using Monte Carlo decay simulation and the exponential decay curve N(t) = N_0*exp(-λt). by importing random, a number can be generated which is then compared to the decay probability to determine if a nucleus has decayed.
 
-"Newton-Raphson Method"
+"Newton-Raphson Method" allows 
