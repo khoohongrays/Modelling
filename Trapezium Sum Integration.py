@@ -1,6 +1,6 @@
 import math
 def f(x):
-    return x**2
+    return math.exp(-x**2)
 a = float(input("Lower bound: "))
 b = float(input("Upper bound: "))
 n = 10000
