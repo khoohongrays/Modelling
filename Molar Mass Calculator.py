@@ -1,18 +1,10 @@
-elements = {
-    "H": 1.0,
-    "Li": 6.9,
-    "C": 12.0,
-    "N": 14.0,
-    "O": 16.0,
-    "F": 19.0,
-    "Na": 23.0,
-    "Mg": 24.3,
-    "Al": 27.0,
-    "S": 32.1,
-    "Cl": 35.5,
-    "K": 39.1,
-    "Ca": 40.1,
-}
+import csv
+elements = {}
+with open("elements.csv", mode="r", encoding="utf-8") as file
+    reader = csv.DictReader(file)
+    for row in reader:
+        elements[row["Symbol"]] = float(row["Value"])
+
 m = 0
 bracket_list = []
 
